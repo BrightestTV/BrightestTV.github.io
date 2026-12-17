@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="yOSPe9jPJy76-w-BBhd4ZifgdVWkODPw7ODx8f5RmRM" />
+<title>พีรพิชท์ เกียรติศิริ — เครื่องมือและโปรเจกต์เพื่อการศึกษา</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFAF9;
+    --surface: #FFFFFF;
+    --subtle: #F5F5F4;
+    --border: #E7E5E4;
+    --border-strong: #D6D3D1;
+    --ink: #18181B;
+    --ink-2: #44403C;
+    --muted: #78716C;
+    --accent: #EA580C;
+    --accent-h: #C2410C;
+    --accent-soft: #FFF7ED;
+    --shadow: 0 2px 6px rgba(24,24,27,.04), 0 12px 30px rgba(24,24,27,.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, 'Sarabun', 'Segoe UI', sans-serif;
+    background-color: var(--bg);
+    background-image: radial-gradient(rgba(120,113,108,.16) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  header {
+    background: rgba(250,250,249,.96);
+    border-bottom: 1px solid var(--border);
+  }
+  .head-in {
+    max-width: 980px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand {
+    font-weight: 700; font-size: 1rem; color: var(--ink); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .brand-dot {
+    width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
+  }
+  .mail-link {
+    font-size: .88rem; font-weight: 600; color: var(--ink-2); text-decoration: none;
+    padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface);
+    transition: border-color .15s, color .15s;
+  }
+  .mail-link:hover { border-color: var(--accent); color: var(--accent); }
+
+  main {
+    flex: 1;
+    max-width: 980px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 56px 24px 64px;
+  }
+
+  .intro { margin-bottom: 40px; }
+  .intro-kicker {
+    display: inline-block;
+    font-size: .8rem; font-weight: 600; color: var(--accent);
+    background: var(--accent-soft); border: 1px solid #FED7AA;
+    padding: 3px 11px; border-radius: 99px; margin-bottom: 14px;
+  }
+  .intro h1 {
+    margin: 0 0 10px;
+    font-size: clamp(1.9rem, 4vw, 2.7rem);
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.025em;
+  }
+  .intro p {
+    margin: 0;
+    max-width: 600px;
+    font-size: 1.04rem;
+    color: var(--ink-2);
+  }
+
+  .sec-title {
+    margin: 0 0 16px;
+    font-size: .86rem; font-weight: 700; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--muted);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 26px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform .18s, border-color .18s, box-shadow .18s;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 4px 10px rgba(24,24,27,.06), 0 18px 36px rgba(234,88,12,.1);
+  }
+  .card-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .card-ic {
+    width: 42px; height: 42px; border-radius: 11px;
+    background: var(--accent); color: #fff;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .tag {
+    font-size: .74rem; font-weight: 600;
+    padding: 3px 9px; border-radius: 99px;
+    background: #DCFCE7; color: #166534;
+  }
+  .card h2 {
+    margin: 2px 0 0; font-size: 1.18rem; font-weight: 700; color: var(--ink);
+  }
+  .card p {
+    margin: 0; font-size: .92rem; color: var(--ink-2);
+  }
+  .card-foot {
+    margin-top: auto; padding-top: 10px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: .88rem; font-weight: 600; color: var(--accent);
+  }
+
+  .card-muted {
+    background: rgba(255,255,255,.65);
+    border: 1px dashed var(--border-strong);
+    box-shadow: none;
+    pointer-events: none;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 200px;
+    color: var(--muted);
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    padding: 22px 20px;
+    text-align: center;
+    font-size: .86rem;
+    color: var(--muted);
+  }
+  footer a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="head-in">
+      <a class="brand" href="./">
+        <span class="brand-dot" aria-hidden="true"></span>
+        พีรพิชท์ เกียรติศิริ
+      </a>
+      <a class="mail-link" href="mailto:bherahit.ki@ku.th">bherahit.ki@ku.th</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <span class="intro-kicker">Education &amp; Productivity Tools</span>
+      <h1>เครื่องมือช่วยงานครูและโปรเจกต์เพื่อการศึกษา</h1>
+      <p>รวมเว็บแอปพลิเคชันและส่วนขยายเบราว์เซอร์ที่พัฒนาขึ้นเพื่อลดขั้นตอนซ้ำซ้อนในการทำงานด้านการสอน ใช้งานฟรีและปลอดภัย 100% บนเบราว์เซอร์</p>
+    </section>
+
+    <h2 class="sec-title">โปรเจกต์ที่เปิดใช้งาน</h2>
+    <div class="grid">
+      <a class="card" href="https://brightesttv.github.io/schoolbright-excel-paste/">
+        <div class="card-top">
+          <span class="card-ic" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+          </span>
+          <span class="tag">Safari &amp; Chrome</span>
+        </div>
+        <h2>School Bright Excel Paste</h2>
+        <p>คัดลอกคะแนนจาก Excel แล้วกด Ctrl+V / ⌘V วางลงตารางกรอกคะแนนได้ทันที ข้ามแถวนักเรียนลาออกให้อัตโนมัติ พร้อมปุ่มหยุดฉุกเฉิน (Esc)</p>
+        <div class="card-foot">
+          <span>เปิดหน้าวิธีใช้งานและดาวน์โหลด</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
+
+      <div class="card card-muted">
+        <div style="font-weight:600;color:var(--ink-2)">โปรเจกต์ถัดไป</div>
+        <div style="font-size:.86rem">กำลังพัฒนาเครื่องมือช่วยงานสอนเพิ่มเติม</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    พัฒนาระบบโดย: พีรพิชท์ เกียรติศิริ | <a href="mailto:bherahit.ki@ku.th">bherahit.ki@ku.th</a>
+  </footer>
+</body>
+</html>
